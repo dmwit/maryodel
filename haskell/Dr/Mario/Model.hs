@@ -24,6 +24,7 @@ module Dr.Mario.Model
 	, width, height
 	, get, getColor, unsafeGet, ofoldMap, ofoldMapWithKey, unsafeMap, countViruses
 	, move, rotate, rotateContent, place, placeDetails, garbage, clear
+	, hasCutscene
 	, FrameCostModel(..), approxFrameCostModel
 	, interControlFrameCost, interControlFrameCost', interControlFrameCostM, interControlFrameCostM'
 	, randomLevel, randomBoard, unsafeRandomViruses, randomLookaheads
@@ -959,6 +960,10 @@ interControlFrameCost' spd = interControlFrameCost (approxFrameCostModel spd) . 
 -- 'mplace' return 'Maybe's.
 interControlFrameCostM' :: CoarseSpeed -> Pill -> Maybe CleanupResults -> Int
 interControlFrameCostM' spd = let f = interControlFrameCost' spd in \pill -> sum . fmap (f pill)
+
+hasCutscene :: CoarseSpeed -> Int -> Bool
+hasCutscene Low level = level == 20
+hasCutscene _ level = level > 0 && min level 24 `mod` 5 == 0
 
 -- | An implementation of the random number generator. Given a current RNG
 -- state, produces the next one.

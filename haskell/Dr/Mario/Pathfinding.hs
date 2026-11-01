@@ -9,7 +9,7 @@ module Dr.Mario.Pathfinding (
 	munsafeApproxReachable,
 	smallerBox,
 	MidPlacement(..), mpPill,
-	MidPath(..),
+	MidPath(..), midPath,
 	MidStep(..),
 	HDirection(..),
 	approxReachable,
