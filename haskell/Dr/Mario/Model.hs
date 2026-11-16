@@ -1248,10 +1248,14 @@ mofoldMap f MBoard { mcells = v } = go (MU.length v - 1) where
 	go (-1) = pure mempty
 	go i = liftA2 ((<>) . f) (MU.unsafeRead v i) (go (i-1))
 
-mofoldMapWithKey :: (PrimMonad m, Monoid a) => (Position -> Cell -> a) -> MBoard (PrimState m) -> m a
+mofoldMapWithKey :: (PrimMonad m, Monoid a) => (Position -> Cell -> m a) -> MBoard (PrimState m) -> m a
 mofoldMapWithKey f b = go (MU.length v - 1) where
 	go (-1) = pure mempty
-	go i = liftA2 ((<>) . f (indexToPos i)) (MU.unsafeRead v i) (go (i-1))
+	go i = do
+		cell <- MU.unsafeRead v i
+		value <- f (indexToPos i) cell
+		rest <- go (i-1)
+		pure (value <> rest)
 
 	h = mheight b
 	v = mcells b
