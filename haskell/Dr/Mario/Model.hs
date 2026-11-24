@@ -10,7 +10,7 @@ module Dr.Mario.Model
 	, OCell(..), toCell
 	, Orientation(..), bottomLeftShape, otherShape, perpendicular
 	, Position(..)
-	, Direction, left, right, down, unsafeMove
+	, Direction, left, right, down, up, unsafeMove
 	, Rotation(..), chiral
 	, Lookahead(..), lookaheadFromPillContent, lookaheadFromPill, mirror
 	, PillContent(..), pillContentFromLookahead, bottomLeftCell, otherCell
