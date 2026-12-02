@@ -94,6 +94,8 @@ data OCell = OCell
 	, oshape :: !Shape
 	} deriving (Eq, Ord, Read, Show)
 
+instance PP OCell where pp (OCell c s) = pp (Occupied c s)
+
 instance Hashable Position where
 	hashWithSalt s pos = s
 		`hashWithSalt` x pos
